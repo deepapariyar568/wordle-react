@@ -1,0 +1,266 @@
+
+/* General page styling */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #222222;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Main application */
+
+.app {
+  min-height: 100vh;
+  padding: 15px;
+  text-align: center;
+}
+
+/* Header */
+
+.header {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-bottom: 1px solid #d3d6da;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.restart-button {
+  position: absolute;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: #333333;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.restart-button:hover {
+  transform: rotate(45deg);
+}
+
+/* Subtitle and messages */
+
+.subtitle {
+  margin-top: 18px;
+  color: #666666;
+  font-size: 15px;
+}
+
+.message {
+  min-height: 28px;
+  margin: 12px 0;
+  color: #d9534f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Game board */
+
+.game-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 15px auto 25px;
+}
+
+/* Individual rows */
+
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+/* Individual letter tiles */
+
+.tile {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #d3d6da;
+  background-color: white;
+  color: #222222;
+  font-size: 27px;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
+}
+
+.tile.filled {
+  border-color: #878a8c;
+}
+
+.tile.active-tile {
+  border-color: #56595c;
+}
+
+/* Tile feedback colors */
+
+.correct {
+  background-color: #6aaa64 !important;
+  border-color: #6aaa64 !important;
+  color: white !important;
+}
+
+.present {
+  background-color: #c9b458 !important;
+  border-color: #c9b458 !important;
+  color: white !important;
+}
+
+.absent {
+  background-color: #787c7e !important;
+  border-color: #787c7e !important;
+  color: white !important;
+}
+
+/* Virtual keyboard */
+
+.keyboard {
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.key {
+  flex: 1;
+  min-width: 0;
+  max-width: 43px;
+  height: 53px;
+  border: none;
+  border-radius: 5px;
+  background-color: #d3d6da;
+  color: #222222;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.key:hover {
+  filter: brightness(0.92);
+}
+
+.key:active {
+  transform: scale(0.95);
+}
+
+.wide-key {
+  max-width: 75px;
+  font-size: 11px;
+}
+
+/* Attempt counter */
+
+.attempts {
+  margin-top: 20px;
+  color: #777777;
+  font-size: 14px;
+}
+
+/* Game over modal */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+.modal {
+  width: 100%;
+  max-width: 350px;
+  padding: 30px 25px;
+  border-radius: 12px;
+  background-color: white;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal h2 {
+  margin-top: 0;
+  font-size: 25px;
+}
+
+.modal p {
+  line-height: 1.5;
+}
+
+.solution {
+  margin: 20px 0;
+}
+
+.play-again {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  background-color: #6aaa64;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.play-again:hover {
+  background-color: #568d50;
+}
+
+/* Responsive design */
+
+@media (max-width: 400px) {
+  .tile {
+    width: 48px;
+    height: 48px;
+    font-size: 23px;
+  }
+
+  .header h1 {
+    font-size: 27px;
+  }
+
+  .key {
+    height: 47px;
+    font-size: 12px;
+  }
+
+  .wide-key {
+    font-size: 9px;
+  }
+}
